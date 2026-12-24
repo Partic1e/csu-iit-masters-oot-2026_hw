@@ -1,5 +1,6 @@
 package ru.csu.iit.master2026.oot.hw02orderflow.config;
 
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -76,12 +77,16 @@ public class OrderFlowConfig {
     }
 
     @Bean
-    public TextSalesReport textSalesReport(OrderRepository orders) {
+    public TextSalesReport textSalesReport(
+            @Qualifier("cachingOrderHistory") OrderHistory orders
+    ) {
         return new TextSalesReport(orders);
     }
 
     @Bean
-    public CsvSalesReport csvSalesReport(OrderRepository orders) {
+    public CsvSalesReport csvSalesReport(
+            @Qualifier("cachingOrderHistory") OrderHistory orders
+    ) {
         return new CsvSalesReport(orders);
     }
 }
